@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Palmetto Florals</title>
+<meta name="claude:search" content="A pink and green website for a small home floral gift shop, styled like an old Palm Beach resort crossed with a garden tea party: arched windows, garden lattice, cabana stripes, scalloped awnings and elegant serif type. Visitors browse three flower gifts with add-ons, read how local delivery works, and send an order request by email. Like a boutique florist landing page.">
+<meta name="description" content="Little Palmetto Florals: small, sweet flower gifts made by hand in Boca Raton, FL and delivered locally.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Parisienne&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#f7d3dc;--shell:#fdeef1;--rose:#cf4d74;--green:#1f5a43;--gold:#c4a052;--ink:#2a2226;--white:#fffdfb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .45em;color:var(--green)}
+h1{font-size:clamp(38px,5.6vw,58px)}
+h2{font-size:clamp(32px,4.4vw,46px)}
+h3{font-size:24px}
+em{font-style:italic;font-weight:500}
+.script{font-family:Parisienne,cursive;color:var(--rose);font-size:30px;line-height:1;display:block;margin-bottom:6px}
+p{margin:0 0 1em}
+a{color:var(--rose)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.lead{font-size:19px;max-width:34em}
+.center{text-align:center}
+.center .lead{margin-inline:auto}
+
+/* old Palm Beach patterns */
+.lattice{background-color:var(--pink);background-image:repeating-linear-gradient(45deg,transparent 0 26px,rgba(255,255,255,.75) 26px 29px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(255,255,255,.75) 26px 29px)}
+.cabana{height:12px;background:repeating-linear-gradient(90deg,var(--rose) 0 40px,#fff 40px 80px)}
+.scallop{height:14px;background:radial-gradient(circle at 50% 0,var(--c,var(--rose)) 11px,transparent 12px) 0 0/24px 14px repeat-x}
+.frame{background:var(--white);border:1px solid var(--gold);outline:6px solid var(--white);box-shadow:0 0 0 7px var(--gold)}
+
+/* header */
+header{position:sticky;top:0;z-index:5}
+.bar{background:var(--white)}
+.bar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:68px}
+.logo{font-family:Parisienne,cursive;color:var(--green);font-size:32px;text-decoration:none;line-height:1}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--green);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:99px}
+nav a:hover{background:var(--shell)}
+nav a.cta{background:var(--rose);color:#fff}
+@media(max-width:640px){nav a:not(.cta){display:none}.logo{font-size:26px}}
+
+/* hero */
+.hero{padding:44px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .frame{padding:40px 36px}
+@media(max-width:560px){.hero .frame{padding:28px 22px}}
+.hero svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(31,90,67,.25))}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;font:600 16px Jost,system-ui,sans-serif;text-decoration:none;border:2px solid var(--rose);background:var(--rose);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--rose)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* shop */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;margin-top:40px}
+.prod{display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;border:2px solid var(--gold);background:var(--pink)}
+.prod .ph svg,.prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .body{padding:22px 8px 0;display:flex;flex-direction:column;flex:1;align-items:center}
+.price{font-family:"Playfair Display",serif;font-style:italic;font-size:28px;color:var(--rose);margin-top:auto}
+.addons{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:48px}
+.addons div{background:var(--shell);border:1px solid var(--gold);border-radius:999px;padding:12px 26px}
+.note{font-size:14px;color:#7d6570;margin-top:20px}
+
+/* delivery */
+.how{background:var(--green);color:#f4ece6}
+.how h2,.how h3{color:#fff}
+.how .script{color:var(--pink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:36px;margin-top:36px}
+.step{border-top:1px solid var(--gold);padding-top:22px}
+.step .n{font-family:"Playfair Display",serif;font-style:italic;font-size:42px;color:var(--gold);line-height:1;margin-bottom:10px}
+
+/* order */
+.order .frame{max-width:760px;margin:0 auto;padding:40px 36px;text-align:center}
+@media(max-width:560px){.order .frame{padding:28px 20px}}
+.order ul{text-align:left;max-width:30em;margin:0 auto 28px;padding-left:20px}
+.order li{margin-bottom:8px}
+
+/* faq */
+.faq .wrap{max-width:820px}
+details{border-bottom:1px solid var(--gold);padding:4px}
+summary{cursor:pointer;font:700 19px "Playfair Display",serif;color:var(--green);min-height:56px;display:flex;align-items:center}
+
+footer{background:var(--green);color:#f4ece6;padding:0 0 44px;font-size:15px}
+footer .scallop{--c:var(--white);margin-bottom:28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .logo{color:var(--pink)}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="wrap">
+      <a class="logo" href="#top">Little Palmetto Florals</a>
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#how">Delivery</a>
+        <a href="#faq">FAQ</a>
+        <a class="cta" href="#order">Order</a>
+      </nav>
+    </div>
+  </div>
+  <div class="cabana"></div>
+  <div class="scallop"></div>
+</header>
+
+<main id="top">
+<section class="hero lattice">
+  <div class="wrap">
+    <div class="frame">
+      <span class="script">Handmade in Boca Raton</span>
+      <h1>Flower gifts for a <em>pink</em> Palm Beach afternoon</h1>
+      <p class="lead">Little bouquets, bud vases and teacup arrangements, wrapped in pink and green and delivered to the door around Boca Raton.</p>
+      <div class="btns">
+        <a class="btn" href="#shop">See the gifts</a>
+        <a class="btn alt" href="#order">How to order</a>
+      </div>
+    </div>
+    <svg id="hero" viewBox="0 0 600 540" role="img" aria-label="An arched window onto palms and the ocean, with a pink tote of flowers and a teacup arrangement on a scalloped tea table"></svg>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap center">
+    <span class="script">The gift shop</span>
+    <h2>Three little gifts, <em>made fresh</em></h2>
+    <p class="lead">Each one is made on the morning of delivery and arrives wrapped and ready to give.</p>
+    <div class="grid" id="products"></div>
+    <div class="addons" id="addons"></div>
+    <p class="note">Sample photos and prices for now. Real photos are coming soon.</p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <span class="script">Local delivery</span>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n">i.</div><h3>Send your order</h3><p>Email us the gift you'd like, the delivery address and the day it should arrive.</p></div>
+      <div class="step"><div class="n">ii.</div><h3>We confirm, you pay</h3><p>We reply within one day to confirm the details and send a payment link.</p></div>
+      <div class="step"><div class="n">iii.</div><h3>Delivered by hand</h3><p>Your gift is made that morning and hand-delivered within about 10 miles of Boca Raton. Delivery is $10.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="order lattice" id="order">
+  <div class="wrap">
+    <div class="frame">
+      <span class="script">With love</span>
+      <h2>Send an order</h2>
+      <p class="lead" style="margin-inline:auto">Email us and we'll write back within a day. Nothing is charged until you've confirmed.</p>
+      <ul>
+        <li>Which gift, and any add-ons</li>
+        <li>Recipient's name and delivery address</li>
+        <li>Delivery date (at least 2 days ahead, please)</li>
+        <li>Your card message, if you'd like one</li>
+      </ul>
+      <a class="btn" id="mail" href="#">Email your order</a>
+      <p class="note"><span class="addr"></span> · Local delivery only, no pickup</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <span class="script">Good to know</span>
+    <h2>Questions</h2>
+    <details><summary>Where do you deliver?</summary><p>Boca Raton and nearby, within about 10 miles. Ask if you're not sure.</p></details>
+    <details><summary>Can I pick up my order?</summary><p>No. We're a home studio, so every order is delivered.</p></details>
+    <details><summary>How fresh are the flowers?</summary><p>Each gift is made on the morning of delivery. Change the water every couple of days and trim the stems to keep them happy longer.</p></details>
+    <details><summary>Do you include food or treats?</summary><p>No. We make flower gifts only.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="scallop"></div>
+  <div class="wrap">
+    <div><div class="logo">Little Palmetto Florals</div>Handmade flower gifts · Boca Raton, FL</div>
+    <div><span class="addr"></span><br><a href="https://instagram.com/">Instagram</a> · <a href="https://facebook.com/">Facebook</a></div>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== EDIT HERE: your email, gifts and prices ===== */
+const EMAIL = "hello@littlepalmettoflorals.com";
+// To use your own photo, put it in the images folder and set img, e.g. img:"images/tote.jpg"
+const PRODUCTS = [
+  {name:"The Palmetto Tote", price:45, img:"", art:"tote", text:"Our signature: a small wrapped bouquet tucked into a pink carry-tote."},
+  {name:"Bud Vase Trio", price:35, img:"", art:"trio", text:"Three little glass vases, each with a few sweet stems."},
+  {name:"Mini Arrangement", price:30, img:"", art:"mini", text:"A petite, rounded arrangement in a vintage teacup to keep."}
+];
+const ADDONS = [
+  {name:"Handwritten card", price:4},
+  {name:"Ribbon upgrade", price:5}
+];
+/* ==================================================== */
+
+const F="#cf4d74",G="#1f5a43",G2="#3f8a63",GD="#c4a052",W="#fffdfb",R="#ea8ba6",Y="#f6d77a",SH="#fdeef1",P="#f7d3dc";
+
+// small drawing helpers for the placeholder pictures
+const fan=(x,y,r,a0,a1,n,c)=>{let o="";for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/(n-1);o+=`<ellipse cx="${x}" cy="${y-r/2}" rx="${r/9}" ry="${r/2}" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`}return o};
+const palm=(x,y,h,c)=>`<path d="M${x} ${y} q${h*.06} ${-h*.5} ${-h*.02} ${-h}" stroke="#8a6a48" stroke-width="${h*.045}" fill="none" stroke-linecap="round"/>`+fan(x-h*.02,y-h,h*.55,-80,80,9,c);
+const bloom=(x,y,r,c,m=Y)=>{let o="";for(let i=0;i<5;i++){const a=i*1.2566;o+=`<circle cx="${x+Math.cos(a)*r*.55}" cy="${y+Math.sin(a)*r*.55}" r="${r*.5}" fill="${c}"/>`}return o+`<circle cx="${x}" cy="${y}" r="${r*.3}" fill="${m}"/>`};
+const leaf=(x,y,r,a)=>`<ellipse cx="${x}" cy="${y-r/2}" rx="${r/4}" ry="${r/2}" fill="${G2}" transform="rotate(${a} ${x} ${y})"/>`;
+const bunch=(x,y,s)=>leaf(x-s*.6,y+s*.2,s*1.1,-50)+leaf(x+s*.6,y+s*.2,s*1.1,50)+bloom(x-s*.5,y,s*.55,F)+bloom(x+s*.5,y-s*.1,s*.5,W,GD)+bloom(x,y-s*.45,s*.6,R)+bloom(x+s*.1,y+s*.25,s*.45,SH);
+const tote=(x,y,s)=>bunch(x,y-s*.55,s*.9)+`<path d="M${x-s*.55} ${y-s*.2} q0 ${-s*.75} ${s*.55} ${-s*.75} q${s*.55} 0 ${s*.55} ${s*.75}" fill="none" stroke="${G}" stroke-width="${s*.08}"/><path d="M${x-s*.75} ${y-s*.25} h${s*1.5} l${-s*.12} ${s*1.1} h${-s*1.26}z" fill="${F}"/><path d="M${x-s*.75} ${y-s*.25} h${s*1.5} l-${s*.02} ${s*.16} h${-s*1.46}z" fill="${G}"/>`+fan(x,y+s*.6,s*.42,-60,60,7,W);
+const cup=(x,y,s)=>leaf(x-s*.7,y-s*.15,s*.7,-60)+leaf(x+s*.7,y-s*.15,s*.7,60)+[[-.4,-.25,R],[.35,-.3,W],[0,-.55,F],[-.05,-.1,SH]].map(([a,b,c])=>bloom(x+a*s,y+b*s,s*.42,c,c==W?GD:Y)).join("")+
+  `<ellipse cx="${x}" cy="${y+s*.62}" rx="${s*.95}" ry="${s*.14}" fill="${W}" stroke="${GD}" stroke-width="2"/><path d="M${x-s*.7} ${y} h${s*1.4} q0 ${s*.62} ${-s*.7} ${s*.62} q${-s*.7} 0 ${-s*.7} ${-s*.62}z" fill="${W}" stroke="${GD}" stroke-width="2"/><path d="M${x+s*.68} ${y+s*.12} q${s*.35} 0 ${s*.25} ${s*.25} q-.1 ${s*.15} ${-s*.35} ${s*.12}" fill="none" stroke="${GD}" stroke-width="${s*.07}"/><path d="M${x-s*.62} ${y+s*.12} h${s*1.24}" stroke="${F}" stroke-width="${s*.06}"/>`;
+const lat=(c)=>{let o="";for(let i=-500;i<900;i+=36)o+=`<path d="M${i} 0 l500 500 M${i} 0 l-500 500" stroke="${c}" stroke-width="3"/>`;return o};
+
+const ART={
+  tote:()=>`<rect width="400" height="500" fill="${P}"/>${lat("rgba(255,255,255,.7)")}<circle cx="200" cy="300" r="130" fill="${SH}"/>${tote(200,320,110)}`,
+  trio:()=>`<rect width="400" height="500" fill="#e5f0e8"/>${lat("rgba(255,255,255,.8)")}<rect y="380" width="400" height="120" fill="${W}"/><path d="M0 380 h400" stroke="${GD}" stroke-width="3"/>`+
+    [[120,250,F],[200,200,W],[280,240,R]].map(([x,t,c])=>`<path d="M${x} 385 V${t}" stroke="${G2}" stroke-width="5"/>${leaf(x,t+70,46,-35)}${bloom(x,t,30,c,c==W?GD:Y)}<path d="M${x-24} 392 q-5 -50 15 -66 h18 q20 16 15 66z" fill="#cfeee6" opacity=".9" stroke="${GD}" stroke-width="1.5"/>`).join(""),
+  mini:()=>`<rect width="400" height="500" fill="${SH}"/>${lat("rgba(247,211,220,.9)")}<rect y="390" width="400" height="110" fill="${W}"/>`+cup(200,300,130)
+};
+
+// hero: arched window onto palms and sea, tea table in front
+{
+  const A="M40 640 V300 A260 260 0 0 1 560 300 V640z";
+  let o=`<defs><clipPath id="win"><path d="${A}"/></clipPath><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9c6d3"/><stop offset="1" stop-color="#fde6d6"/></linearGradient></defs>`;
+  o+=`<path d="M20 640 V300 A280 280 0 0 1 580 300 V640z" fill="${W}"/><g clip-path="url(#win)"><rect width="600" height="640" fill="url(#sky)"/><circle cx="300" cy="350" r="70" fill="#fbe3a6"/><rect y="350" width="600" height="300" fill="#8fcfc4"/>`;
+  [0,1,2].forEach(i=>o+=`<path d="M0 ${372+i*24} q75 -10 150 0 t150 0 t150 0 t150 0" fill="none" stroke="#fff" stroke-width="2.5" opacity=".6"/>`);
+  o+=palm(110,470,300,G)+palm(190,450,200,G2)+palm(500,470,320,G)+palm(430,455,190,G2);
+  o+=`<path d="M300 40 V640 M40 300 H560" stroke="${W}" stroke-width="10"/><rect x="0" y="440" width="600" height="200" fill="${W}"/>`;
+  for(let x=40;x<560;x+=40)o+=`<circle cx="${x+20}" cy="472" r="20" fill="${F}"/>`;
+  o+=`<rect x="0" y="440" width="600" height="32" fill="${W}"/><path d="M0 472 H600" stroke="${GD}" stroke-width="2"/></g>`;
+  o+=`<path d="${A}" fill="none" stroke="${GD}" stroke-width="3"/><path d="M20 640 V300 A280 280 0 0 1 580 300 V640" fill="none" stroke="${G}" stroke-width="4"/>`;
+  o+=`<ellipse cx="220" cy="462" rx="80" ry="10" fill="#efe2dc"/>`+tote(215,385,100)+cup(420,405,70);
+  document.getElementById("hero").innerHTML=o;
+}
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("products").innerHTML=PRODUCTS.map(p=>`<article class="prod"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[p.art]()}</svg>`}</div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><div class="price">$${p.price}</div></div></article>`).join("");
+document.getElementById("addons").innerHTML=ADDONS.map(a=>`<div>Add a ${esc(a.name.toLowerCase())} · +$${a.price}</div>`).join("");
+document.getElementById("mail").href=`mailto:${EMAIL}?subject=${encodeURIComponent("Flower order")}`;
+document.querySelectorAll(".addr").forEach(e=>e.textContent=EMAIL);
+}
+</script>
+</body>
+</html>
