@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Palmetto Florals</title>
-<meta name="claude:search" content="A pink and green website for a small home floral gift shop, styled like an old Palm Beach resort crossed with a garden tea party: arched windows, garden lattice, cabana stripes, scalloped awnings and elegant serif type. Visitors browse three flower gifts with add-ons, read how local delivery works, and send an order request by email. Like a boutique florist landing page.">
+<meta name="claude:search" content="A pink and green website for a small home floral gift shop, styled like an old Palm Beach resort crossed with a garden tea party: arched windows, garden lattice, cabana stripes, scalloped awnings and elegant serif type. Visitors browse three flower gifts with add-ons, read how local delivery works, and send an order through a short form that opens an email. Like a boutique florist landing page.">
 <meta name="description" content="Little Palmetto Florals: small, sweet flower gifts made by hand in Boca Raton, FL and delivered locally.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +82,16 @@ nav a.cta{background:var(--rose);color:#fff}
 .order ul{text-align:left;max-width:30em;margin:0 auto 28px;padding-left:20px}
 .order li{margin-bottom:8px}
 
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;text-align:left;margin-top:8px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:15px;color:var(--green)}
+input,select,textarea{font:16px Jost,system-ui,sans-serif;padding:12px 14px;border:1px solid #d9b9c3;border-radius:10px;background:var(--shell);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:80px;resize:vertical}
+#extras{display:flex;gap:8px 24px;flex-wrap:wrap}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--ink);min-height:44px}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--rose)}
+
 /* faq */
 .faq .wrap{max-width:820px}
 details{border-bottom:1px solid var(--gold);padding:4px}
@@ -145,7 +155,7 @@ footer a{color:#fff}
     <span class="script">Local delivery</span>
     <h2>How it works</h2>
     <div class="steps">
-      <div class="step"><div class="n">i.</div><h3>Send your order</h3><p>Email us the gift you'd like, the delivery address and the day it should arrive.</p></div>
+      <div class="step"><div class="n">i.</div><h3>Send your order</h3><p>Fill in the short order form below with the gift, address and delivery day.</p></div>
       <div class="step"><div class="n">ii.</div><h3>We confirm, you pay</h3><p>We reply within one day to confirm the details and send a payment link.</p></div>
       <div class="step"><div class="n">iii.</div><h3>Delivered by hand</h3><p>Your gift is made that morning and hand-delivered within about 10 miles of Boca Raton. Delivery is $10.</p></div>
     </div>
@@ -157,15 +167,18 @@ footer a{color:#fff}
     <div class="frame">
       <span class="script">With love</span>
       <h2>Send an order</h2>
-      <p class="lead" style="margin-inline:auto">Email us and we'll write back within a day. Nothing is charged until you've confirmed.</p>
-      <ul>
-        <li>Which gift, and any add-ons</li>
-        <li>Recipient's name and delivery address</li>
-        <li>Delivery date (at least 2 days ahead, please)</li>
-        <li>Your card message, if you'd like one</li>
-      </ul>
-      <a class="btn" id="mail" href="#">Email your order</a>
-      <p class="note"><span class="addr"></span> · Local delivery only, no pickup</p>
+      <p class="lead" style="margin-inline:auto">Fill this in and press send. It opens an email to us with your order, and we write back within a day to confirm. Nothing is charged until then.</p>
+      <form id="f">
+        <label>Your name<input name="Name" required autocomplete="name"></label>
+        <label>Phone or email<input name="Contact" required></label>
+        <label>Gift<select name="Gift" id="gift"></select></label>
+        <label>Delivery date<input name="Delivery date" type="date" required></label>
+        <div class="full" id="extras"></div>
+        <label class="full">Delivery address<input name="Address" required placeholder="Street, city, ZIP"></label>
+        <label class="full">Card message or notes (optional)<textarea name="Notes"></textarea></label>
+        <button class="btn full" type="submit">Send my order</button>
+      </form>
+      <p class="note">Or email us at <span class="addr"></span> · Please order 2 days ahead · Local delivery only, no pickup</p>
     </div>
   </div>
 </section>
@@ -246,7 +259,15 @@ const ART={
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 document.getElementById("products").innerHTML=PRODUCTS.map(p=>`<article class="prod"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[p.art]()}</svg>`}</div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><div class="price">$${p.price}</div></div></article>`).join("");
 document.getElementById("addons").innerHTML=ADDONS.map(a=>`<div>Add a ${esc(a.name.toLowerCase())} · +$${a.price}</div>`).join("");
-document.getElementById("mail").href=`mailto:${EMAIL}?subject=${encodeURIComponent("Flower order")}`;
+// order form: opens the customer's email app with the order filled in
+document.getElementById("gift").innerHTML=PRODUCTS.map(p=>`<option>${esc(p.name)} ($${p.price})</option>`).join("");
+document.getElementById("extras").innerHTML=ADDONS.map(a=>`<label class="chk"><input type="checkbox" name="Add-on" value="${esc(a.name)}"> ${esc(a.name)} (+$${a.price})</label>`).join("");
+const f=document.getElementById("f");
+f.addEventListener("submit",e=>{
+  e.preventDefault();
+  const body=[...new FormData(f)].map(([k,v])=>`${k}: ${v}`).join("\n");
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Flower order")}&body=${encodeURIComponent(body)}`;
+});
 document.querySelectorAll(".addr").forEach(e=>e.textContent=EMAIL);
 }
 </script>
