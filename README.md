@@ -8,12 +8,12 @@ Everything you'll want to change is in `index.html`, in the block marked **EDIT 
 
 - `EMAIL`: the address customers email their orders to.
 - `PRODUCTS`: each gift's name, price and description.
-- `ADDONS`: the card and ribbon add-ons and their prices.
+- `ADDONS`: the ribbon add-on and its price.
 
 ### Using your own photos
 
 1. Upload a photo into the `images` folder (on GitHub: open `images`, then **Add file > Upload files**). Portrait photos look best.
-2. In `index.html`, set that gift's `img`, for example `img:"images/tote.jpg"`.
+2. In `index.html`, set that gift's `img`, for example `img:"images/little.jpg"`.
 
 Until a gift has a photo, it shows a drawn placeholder.
 

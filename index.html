@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Palmetto Florals</title>
-<meta name="claude:search" content="A pink and green website for a small home floral gift shop, styled like an old Palm Beach resort crossed with a garden tea party: arched windows, garden lattice, cabana stripes, scalloped awnings and elegant serif type. Visitors browse three flower gifts with add-ons, read how local delivery works, and send an order through a short form that opens an email. Like a boutique florist landing page.">
+<meta name="claude:search" content="A pink and green website for a small home floral gift shop, styled like an old Palm Beach resort crossed with a garden tea party: arched windows, garden lattice, cabana stripes, scalloped awnings and elegant serif type. Visitors browse three bouquets and note cards, read how local delivery works, and send an order through a short form that opens an email. Like a boutique florist landing page.">
 <meta name="description" content="Little Palmetto Florals: small, sweet flower gifts made by hand in Boca Raton, FL and delivered locally.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,13 +129,13 @@ footer a{color:#fff}
     <div class="frame">
       <span class="script">Handmade in Boca Raton</span>
       <h1>Flower gifts for a <em>pink</em> Palm Beach afternoon</h1>
-      <p class="lead">Little bouquets, bud vases and teacup arrangements, wrapped in pink and green and delivered to the door around Boca Raton.</p>
+      <p class="lead">Sweet little bouquets, wrapped in paper or tucked in a glass vase, and delivered to the door in Boca Raton.</p>
       <div class="btns">
         <a class="btn" href="#shop">See the gifts</a>
         <a class="btn alt" href="#order">How to order</a>
       </div>
     </div>
-    <svg id="hero" viewBox="0 0 600 540" role="img" aria-label="An arched window onto palms and the ocean, with a pink tote of flowers and a teacup arrangement on a scalloped tea table"></svg>
+    <svg id="hero" viewBox="0 0 600 540" role="img" aria-label="An arched window onto palms and the ocean, with a paper-wrapped bouquet and a vase of flowers on a scalloped tea table"></svg>
   </div>
 </section>
 
@@ -146,7 +146,7 @@ footer a{color:#fff}
     <p class="lead">Flowers are made on the morning of delivery and arrive wrapped and ready to give. Our little note cards can come along or be ordered on their own.</p>
     <div class="grid" id="products"></div>
     <div class="addons" id="addons"></div>
-    <p class="note">Sample photos and prices for now. Real photos are coming soon.</p>
+    <p class="note">Every bouquet comes with ribbon, a card with your message, and Boca Raton delivery. Pictures are drawings for now. Real photos are coming soon.</p>
   </div>
 </section>
 
@@ -157,7 +157,7 @@ footer a{color:#fff}
     <div class="steps">
       <div class="step"><div class="n">i.</div><h3>Send your order</h3><p>Fill in the short order form below with the gift, address and delivery day.</p></div>
       <div class="step"><div class="n">ii.</div><h3>We confirm, you pay</h3><p>We reply within one day to confirm the details and send a payment link.</p></div>
-      <div class="step"><div class="n">iii.</div><h3>Delivered by hand</h3><p>Your gift is made that morning and hand-delivered within about 10 miles of Boca Raton. Delivery is $10.</p></div>
+      <div class="step"><div class="n">iii.</div><h3>Delivered by hand</h3><p>Your gift is made that morning and hand-delivered in Boca Raton. Delivery is included with every bouquet.</p></div>
     </div>
   </div>
 </section>
@@ -187,7 +187,7 @@ footer a{color:#fff}
   <div class="wrap">
     <span class="script">Good to know</span>
     <h2>Questions</h2>
-    <details><summary>Where do you deliver?</summary><p>Boca Raton and nearby, within about 10 miles. Ask if you're not sure.</p></details>
+    <details><summary>Where do you deliver?</summary><p>Anywhere in Boca Raton, and delivery is included with every bouquet. Just outside Boca? Ask us first.</p></details>
     <details><summary>Can I pick up my order?</summary><p>No. We're a home studio, so every order is delivered.</p></details>
     <details><summary>How fresh are the flowers?</summary><p>Each gift is made on the morning of delivery. Change the water every couple of days and trim the stems to keep them happy longer.</p></details>
     <details><summary>Do you include food or treats?</summary><p>No. We make flower gifts only.</p></details>
@@ -207,15 +207,14 @@ footer a{color:#fff}
 {
 /* ===== EDIT HERE: your email, gifts and prices ===== */
 const EMAIL = "hello@littlepalmettoflorals.com";
-// To use your own photo, put it in the images folder and set img, e.g. img:"images/tote.jpg"
+// To use your own photo, put it in the images folder and set img, e.g. img:"images/little.jpg"
 const PRODUCTS = [
-  {name:"The Palmetto Tote", price:45, img:"", art:"tote", text:"Our signature: a small wrapped bouquet tucked into a pink carry-tote."},
-  {name:"Bud Vase Trio", price:35, img:"", art:"trio", text:"Three little glass vases, each with a few sweet stems."},
-  {name:"Mini Arrangement", price:30, img:"", art:"mini", text:"A petite, rounded arrangement in a vintage teacup to keep."},
+  {name:"Little Bouquet", price:15, img:"", art:"wrap", text:"A small, sweet bouquet wrapped in paper and tied with ribbon."},
+  {name:"Bouquet in a Glass Vase", price:20, img:"", art:"vase", text:"A fresh bouquet that arrives in a glass vase, ready to set on the table."},
+  {name:"Bigger Bouquet in a Glass Vase", price:25, img:"", art:"big", text:"Our fullest bouquet, with extra roses, in a glass vase."},
   {name:"Little Note Cards", price:8, img:"", art:"cards", text:"A set of 4 small floral cards with envelopes, for any sweet note."}
 ];
 const ADDONS = [
-  {name:"Handwritten card", price:4},
   {name:"Ribbon upgrade", price:5}
 ];
 /* ==================================================== */
@@ -228,17 +227,15 @@ const palm=(x,y,h,c)=>`<path d="M${x} ${y} q${h*.06} ${-h*.5} ${-h*.02} ${-h}" s
 const bloom=(x,y,r,c,m=Y)=>{let o="";for(let i=0;i<5;i++){const a=i*1.2566;o+=`<circle cx="${x+Math.cos(a)*r*.55}" cy="${y+Math.sin(a)*r*.55}" r="${r*.5}" fill="${c}"/>`}return o+`<circle cx="${x}" cy="${y}" r="${r*.3}" fill="${m}"/>`};
 const leaf=(x,y,r,a)=>`<ellipse cx="${x}" cy="${y-r/2}" rx="${r/4}" ry="${r/2}" fill="${G2}" transform="rotate(${a} ${x} ${y})"/>`;
 const bunch=(x,y,s)=>leaf(x-s*.6,y+s*.2,s*1.1,-50)+leaf(x+s*.6,y+s*.2,s*1.1,50)+bloom(x-s*.5,y,s*.55,F)+bloom(x+s*.5,y-s*.1,s*.5,W,GD)+bloom(x,y-s*.45,s*.6,R)+bloom(x+s*.1,y+s*.25,s*.45,SH);
-const tote=(x,y,s)=>bunch(x,y-s*.55,s*.9)+`<path d="M${x-s*.55} ${y-s*.2} q0 ${-s*.75} ${s*.55} ${-s*.75} q${s*.55} 0 ${s*.55} ${s*.75}" fill="none" stroke="${G}" stroke-width="${s*.08}"/><path d="M${x-s*.75} ${y-s*.25} h${s*1.5} l${-s*.12} ${s*1.1} h${-s*1.26}z" fill="${F}"/><path d="M${x-s*.75} ${y-s*.25} h${s*1.5} l-${s*.02} ${s*.16} h${-s*1.46}z" fill="${G}"/>`+fan(x,y+s*.6,s*.42,-60,60,7,W);
-const cup=(x,y,s)=>leaf(x-s*.7,y-s*.15,s*.7,-60)+leaf(x+s*.7,y-s*.15,s*.7,60)+[[-.4,-.25,R],[.35,-.3,W],[0,-.55,F],[-.05,-.1,SH]].map(([a,b,c])=>bloom(x+a*s,y+b*s,s*.42,c,c==W?GD:Y)).join("")+
-  `<ellipse cx="${x}" cy="${y+s*.62}" rx="${s*.95}" ry="${s*.14}" fill="${W}" stroke="${GD}" stroke-width="2"/><path d="M${x-s*.7} ${y} h${s*1.4} q0 ${s*.62} ${-s*.7} ${s*.62} q${-s*.7} 0 ${-s*.7} ${-s*.62}z" fill="${W}" stroke="${GD}" stroke-width="2"/><path d="M${x+s*.68} ${y+s*.12} q${s*.35} 0 ${s*.25} ${s*.25} q-.1 ${s*.15} ${-s*.35} ${s*.12}" fill="none" stroke="${GD}" stroke-width="${s*.07}"/><path d="M${x-s*.62} ${y+s*.12} h${s*1.24}" stroke="${F}" stroke-width="${s*.06}"/>`;
+const wrap=(x,y,s)=>bunch(x,y-s*.55,s*.95)+`<path d="M${x-s*.85} ${y-s*.5} Q${x} ${y-s*.05} ${x+s*.85} ${y-s*.5} L${x+s*.2} ${y+s*.95} H${x-s*.2}z" fill="#e9d3b4" stroke="${GD}" stroke-width="2"/><path d="M${x-s*.85} ${y-s*.5} L${x+s*.12} ${y+s*.95}" stroke="${GD}" stroke-width="1.5" fill="none"/><path d="M${x} ${y+s*.45} q${-s*.45} ${-s*.3} ${-s*.4} ${s*.05} q0 ${s*.2} ${s*.4} ${-s*.05} q${s*.45} ${-s*.3} ${s*.4} ${s*.05} q0 ${s*.2} ${-s*.4} ${-s*.05}z" fill="${F}"/><path d="M${x} ${y+s*.45} l${-s*.2} ${s*.45} M${x} ${y+s*.45} l${s*.2} ${s*.45}" stroke="${F}" stroke-width="${s*.07}"/>`;
+const vase=(x,y,s,big)=>`<path d="M${x-s*.12} ${y+s*.8} L${x-s*.3} ${y-s*.4} M${x} ${y+s*.8} V${y-s*.4} M${x+s*.12} ${y+s*.8} L${x+s*.3} ${y-s*.4}" stroke="${G2}" stroke-width="${s*.05}"/>`+(big?leaf(x-s*.8,y-s*.5,s*.8,-55)+leaf(x+s*.8,y-s*.5,s*.8,55)+bloom(x-s*.75,y-s*.65,s*.45,R)+bloom(x+s*.75,y-s*.7,s*.45,F)+bloom(x-s*.35,y-s*1.15,s*.45,W,GD)+bloom(x+s*.35,y-s*1.15,s*.45,R):"")+bunch(x,y-s*.5,s*.95)+`<path d="M${x-s*.42} ${y-s*.1} H${x+s*.42} L${x+s*.32} ${y+s*.9} H${x-s*.32}z" fill="#cfeee6" opacity=".75" stroke="${GD}" stroke-width="2"/><path d="M${x-s*.41} ${y+s*.02} H${x+s*.41}" stroke="${F}" stroke-width="${s*.09}"/>`;
 const lat=(c)=>{let o="";for(let i=-500;i<900;i+=36)o+=`<path d="M${i} 0 l500 500 M${i} 0 l-500 500" stroke="${c}" stroke-width="3"/>`;return o};
 
 const ART={
-  tote:()=>`<rect width="400" height="500" fill="${P}"/>${lat("rgba(255,255,255,.7)")}<circle cx="200" cy="300" r="130" fill="${SH}"/>${tote(200,320,110)}`,
-  trio:()=>`<rect width="400" height="500" fill="#e5f0e8"/>${lat("rgba(255,255,255,.8)")}<rect y="380" width="400" height="120" fill="${W}"/><path d="M0 380 h400" stroke="${GD}" stroke-width="3"/>`+
-    [[120,250,F],[200,200,W],[280,240,R]].map(([x,t,c])=>`<path d="M${x} 385 V${t}" stroke="${G2}" stroke-width="5"/>${leaf(x,t+70,46,-35)}${bloom(x,t,30,c,c==W?GD:Y)}<path d="M${x-24} 392 q-5 -50 15 -66 h18 q20 16 15 66z" fill="#cfeee6" opacity=".9" stroke="${GD}" stroke-width="1.5"/>`).join(""),
-  cards:()=>`<rect width="400" height="500" fill="${P}"/>${lat("rgba(255,255,255,.7)")}<g transform="translate(-100 -235) scale(1.5)">`+[[-14,95,250,F],[6,205,235,G],[-4,150,330,W]].map(([a,x,y,c])=>`<g transform="rotate(${a} ${x+50} ${y+65})"><rect x="${x}" y="${y}" width="100" height="130" rx="4" fill="${W}" stroke="${GD}" stroke-width="2"/><rect x="${x+8}" y="${y+8}" width="84" height="114" fill="none" stroke="${c==W?F:c}" stroke-width="1.5"/>${bloom(x+50,y+55,22,c==W?R:c,c==W?GD:Y)}${leaf(x+38,y+90,22,-40)}${leaf(x+62,y+90,22,40)}</g>`).join("")+"</g>",
-  mini:()=>`<rect width="400" height="500" fill="${SH}"/>${lat("rgba(247,211,220,.9)")}<rect y="390" width="400" height="110" fill="${W}"/>`+cup(200,300,130)
+  wrap:()=>`<rect width="400" height="500" fill="${P}"/>${lat("rgba(255,255,255,.7)")}<circle cx="200" cy="270" r="140" fill="${SH}"/>${wrap(200,280,115)}`,
+  vase:()=>`<rect width="400" height="500" fill="#e5f0e8"/>${lat("rgba(255,255,255,.8)")}<rect y="380" width="400" height="120" fill="${W}"/><path d="M0 380 h400" stroke="${GD}" stroke-width="3"/>${vase(200,310,100)}`,
+  big:()=>`<rect width="400" height="500" fill="${SH}"/>${lat("rgba(247,211,220,.9)")}<rect y="390" width="400" height="110" fill="${W}"/><path d="M0 390 h400" stroke="${GD}" stroke-width="3"/>${vase(200,310,120,1)}`,
+  cards:()=>`<rect width="400" height="500" fill="${P}"/>${lat("rgba(255,255,255,.7)")}<g transform="translate(-100 -235) scale(1.5)">`+[[-14,95,250,F],[6,205,235,G],[-4,150,330,W]].map(([a,x,y,c])=>`<g transform="rotate(${a} ${x+50} ${y+65})"><rect x="${x}" y="${y}" width="100" height="130" rx="4" fill="${W}" stroke="${GD}" stroke-width="2"/><rect x="${x+8}" y="${y+8}" width="84" height="114" fill="none" stroke="${c==W?F:c}" stroke-width="1.5"/>${bloom(x+50,y+55,22,c==W?R:c,c==W?GD:Y)}${leaf(x+38,y+90,22,-40)}${leaf(x+62,y+90,22,40)}</g>`).join("")+"</g>"
 };
 
 // hero: arched window onto palms and sea, tea table in front
@@ -252,7 +249,7 @@ const ART={
   for(let x=40;x<560;x+=40)o+=`<circle cx="${x+20}" cy="472" r="20" fill="${F}"/>`;
   o+=`<rect x="0" y="440" width="600" height="32" fill="${W}"/><path d="M0 472 H600" stroke="${GD}" stroke-width="2"/></g>`;
   o+=`<path d="${A}" fill="none" stroke="${GD}" stroke-width="3"/><path d="M20 640 V300 A280 280 0 0 1 580 300 V640" fill="none" stroke="${G}" stroke-width="4"/>`;
-  o+=`<ellipse cx="220" cy="462" rx="80" ry="10" fill="#efe2dc"/>`+tote(215,385,100)+cup(420,405,70);
+  o+=`<ellipse cx="220" cy="462" rx="80" ry="10" fill="#efe2dc"/>`+wrap(215,365,95)+vase(420,385,75);
   document.getElementById("hero").innerHTML=o;
 }
 
